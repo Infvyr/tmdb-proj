@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react';
 import { createBrowserRouter } from 'react-router-dom';
+import PageLoading from '../features/loading/PageLoading';
 import { BlankLayout } from '../widgets/layout/BlankLayout';
 import { Layout } from '../widgets/layout/Layout';
 import { ROUTES } from './routes';
@@ -22,7 +23,7 @@ export const router = createBrowserRouter([
       {
         path: ROUTES.PRODUCTS,
         element: (
-          <Suspense fallback={<div>Loading...</div>}>
+          <Suspense fallback={<PageLoading />}>
             <ProductsPage />
           </Suspense>
         ),
