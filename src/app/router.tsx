@@ -1,8 +1,8 @@
 import { lazy, Suspense } from 'react';
 import { createBrowserRouter } from 'react-router-dom';
 import PageLoading from '../features/loading/PageLoading';
-import { BlankLayout } from '../widgets/layout/BlankLayout';
-import { Layout } from '../widgets/layout/Layout';
+import { BlankLayout } from '../shared/ui/layout/BlankLayout';
+import { Layout } from '../shared/ui/layout/Layout';
 import { ROUTES } from './routes';
 
 const ProductsPage = lazy(() =>

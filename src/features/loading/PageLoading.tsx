@@ -1,6 +1,9 @@
 import { Container, Flex, Spinner, Text } from '@radix-ui/themes';
+import { useTheme } from '../../shared/hooks/useThemeMode';
 
 export default function PageLoading() {
+  const { theme } = useTheme();
+
   return (
     <Container minWidth="100%" minHeight="100%" position="fixed" inset="0" p="0">
       <Flex
@@ -12,8 +15,8 @@ export default function PageLoading() {
         }}
       >
         <Flex align="center" justify="center" gapY="1" direction="column">
-          <Spinner size="3" style={{ color: 'black' }} />
-          <Text size="4" color="mint">
+          <Spinner size="3" style={{ color: `${theme === 'light' ? 'black' : 'white'}` }} />
+          <Text size="4" color="green">
             Loading...
           </Text>
         </Flex>

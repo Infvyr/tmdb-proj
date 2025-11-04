@@ -73,3 +73,13 @@ h6 {
 #__next {
   isolation: isolate;
 }
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style-type: none;
+}
+
+main {
+  height: calc(100dvh - 50px - 120px);
+}
