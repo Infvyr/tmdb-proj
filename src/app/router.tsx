@@ -31,7 +31,7 @@ export const router = createBrowserRouter([
       {
         path: '/product/:id',
         element: (
-          <Suspense fallback={<div>Loading...</div>}>
+          <Suspense fallback={<PageLoading />}>
             <ProductPage />
           </Suspense>
         ),
@@ -46,7 +46,7 @@ export const router = createBrowserRouter([
       {
         path: ROUTES.TERMS_AND_CONDITIONS,
         element: (
-          <Suspense fallback={<div>Loading...</div>}>
+          <Suspense fallback={<PageLoading />}>
             <TermsConditionsPage />
           </Suspense>
         ),

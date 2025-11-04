@@ -1,0 +1,7 @@
+/* Mona Sans */
+@font-face {
+  font-family: 'Mona Sans';
+  src: url('/fonts/MonaSans-VariableFont_wdth,wght.woff2') format('woff2');
+  font-weight: 400 600 900;
+  font-display: swap;
+}

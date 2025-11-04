@@ -1,5 +1,3 @@
-import { Theme } from '@radix-ui/themes';
-// import '@radix-ui/themes/styles.css';
 import '@radix-ui/themes/components.css';
 import '@radix-ui/themes/tokens/base.css';
 import '@radix-ui/themes/tokens/colors/gray.css';
@@ -8,24 +6,15 @@ import '@radix-ui/themes/utilities.css';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Provider } from 'react-redux';
-import { RouterProvider } from 'react-router-dom';
-import { router } from './app/router.tsx';
+import App from './app.tsx';
 import { store } from './app/store.ts';
-import './index.css';
+import './styles/index.css';
+import './styles/theme.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <Provider store={store}>
-      <Theme
-        accentColor="mint"
-        grayColor="gray"
-        panelBackground="solid"
-        scaling="100%"
-        radius="full"
-        // appearance={}
-      >
-        <RouterProvider router={router} />
-      </Theme>
+      <App />
     </Provider>
   </StrictMode>
 );
