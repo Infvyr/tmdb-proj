@@ -5,12 +5,8 @@ import { BlankLayout } from '../shared/ui/layout/BlankLayout';
 import { Layout } from '../shared/ui/layout/Layout';
 import { ROUTES } from './routes';
 
-const ProductsPage = lazy(() =>
-  import('../pages/products').then((m) => ({ default: m.ProductsPage }))
-);
-const ProductPage = lazy(() =>
-  import('../pages/product').then((m) => ({ default: m.ProductPage }))
-);
+const ShowsPage = lazy(() => import('../pages/shows').then((m) => ({ default: m.ShowsPage })));
+const ShowPage = lazy(() => import('../pages/show').then((m) => ({ default: m.ShowPage })));
 const TermsConditionsPage = lazy(() =>
   import('../pages/terms').then((m) => ({ default: m.TermsConditionsPage }))
 );
@@ -21,18 +17,18 @@ export const router = createBrowserRouter([
     element: <Layout />,
     children: [
       {
-        path: ROUTES.PRODUCTS,
+        path: ROUTES.SHOWS,
         element: (
           <Suspense fallback={<PageLoading />}>
-            <ProductsPage />
+            <ShowsPage />
           </Suspense>
         ),
       },
       {
-        path: '/product/:id',
+        path: '/show/:id',
         element: (
           <Suspense fallback={<PageLoading />}>
-            <ProductPage />
+            <ShowPage />
           </Suspense>
         ),
       },

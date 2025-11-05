@@ -1,14 +1,14 @@
 import type { Action, ThunkAction } from '@reduxjs/toolkit';
 import { configureStore } from '@reduxjs/toolkit';
-import { productsApi } from '../shared/api/productsApi';
+import { showsApi } from '../shared/api/showsApi';
 import { themeSlice } from '../shared/api/themeApi';
 
 export const store = configureStore({
   reducer: {
-    [productsApi.reducerPath]: productsApi.reducer,
+    [showsApi.reducerPath]: showsApi.reducer,
     [themeSlice.reducerPath]: themeSlice.reducer,
   },
-  middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(productsApi.middleware),
+  middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(showsApi.middleware),
 });
 
 // Infer the type of `store`

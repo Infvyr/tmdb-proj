@@ -1,6 +1,6 @@
 export const ROUTES = {
-  PRODUCTS: '/',
-  PRODUCT_DETAILS: (id: string | number) => `/product/${id}`,
+  SHOWS: '/',
+  SHOW_DETAILS: (id: string | number) => `/show/${id}`,
   TERMS_AND_CONDITIONS: '/terms-and-conditions',
   PRIVACY_POLICY: '/privacy-policy',
 };

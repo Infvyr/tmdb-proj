@@ -2,20 +2,20 @@ import { Heading, Skeleton } from '@radix-ui/themes';
 import { Link, useParams } from 'react-router-dom';
 import { ROUTES } from '../../../app/routes';
 import { getErrorMessage } from '../../../lib/errors';
-import { useGetProductQuery } from '../../../shared/api/productsApi';
+import { useGetShowQuery } from '../../../shared/api/showsApi';
 import type { CustomError } from '../../../shared/types/apiTypes';
 
-export default function ProductPage() {
+export default function ShowPage() {
   const { id } = useParams<{ id: string }>();
 
   if (!id) {
-    return <div>Post ID is not available.</div>;
+    return <div>This show is not available!</div>;
   }
 
-  const { data: product, isError, error, isLoading, isFetching, refetch } = useGetProductQuery(id);
+  const { data: show, isError, error, isLoading, isFetching, refetch } = useGetShowQuery(id);
 
   if (isLoading) {
-    return <Skeleton loading>Loading product...</Skeleton>;
+    return <Skeleton loading>Loading show...</Skeleton>;
   }
 
   if (isError) {
@@ -33,14 +33,14 @@ export default function ProductPage() {
     );
   }
 
-  if (!product) {
-    return <div>No product found.</div>;
+  if (!show) {
+    return <div>No show found!</div>;
   }
 
   return (
     <section>
-      <Heading>{product.title}</Heading>
-      <Link to={ROUTES.PRODUCTS}>Navigate to products page</Link>
+      <Heading>{show.name}</Heading>
+      <Link to={ROUTES.SHOWS}>Navigate to shows page</Link>
     </section>
   );
 }

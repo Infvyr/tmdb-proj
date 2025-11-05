@@ -1,13 +1,12 @@
 import { Flex, Skeleton } from '@radix-ui/themes';
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { ROUTES } from '../../app/routes';
-import { getErrorMessage } from '../../lib/errors';
-import { useGetProductsQuery } from '../../shared/api/productsApi';
-import type { CustomError } from '../../shared/types/apiTypes';
+import { getErrorMessage } from '../../../lib/errors';
+import { useGetShowsQuery } from '../../../shared/api/showsApi';
+import type { CustomError } from '../../../shared/types/apiTypes';
+import ShowCard from '../../show-card/ui/ShowCard';
 
-export const ProductsLists: React.FC = () => {
-  const { data: products, isLoading, isError, error, refetch, isFetching } = useGetProductsQuery();
+export const ShowsList: React.FC = () => {
+  const { data: shows, isLoading, isError, error, refetch, isFetching } = useGetShowsQuery();
 
   if (isLoading) {
     return (
@@ -36,12 +35,12 @@ export const ProductsLists: React.FC = () => {
 
   return (
     <ul>
-      {products &&
-        Array.isArray(products) &&
-        products.slice(0, 10).map((product) => {
+      {shows &&
+        Array.isArray(shows) &&
+        shows.slice(0, 10).map((show) => {
           return (
-            <li key={product.id}>
-              <Link to={ROUTES.PRODUCT_DETAILS(product.id)}>{product.title}</Link>
+            <li key={show.id}>
+              <ShowCard show={show} />
             </li>
           );
         })}
