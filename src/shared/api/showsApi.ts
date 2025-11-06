@@ -18,9 +18,10 @@ export const showsApi = createApi({
       query: (showId) => `shows/${showId}`,
       providesTags: (result, error, showId) => [{ type: 'Show', id: showId }],
     }),
-    searchShow: builder.query<Show, string>({
+    searchShow: builder.query<Show[], string>({
       query: (input) => `search/shows?q=${input.trim()}`,
-      providesTags: (result, error, show) => [{ type: 'Show', input: show }],
+      transformResponse: (response: { show: Show }[]) => response.map((item) => item.show),
+      providesTags: (result) => (result ? result.map((show) => ({ type: 'Show', id: show.id })) : ['Show']),
     }),
     // updateShow: builder.mutation({
     //   query: (show) => ({
@@ -33,4 +34,4 @@ export const showsApi = createApi({
   }),
 });
 
-export const { useGetShowsQuery, useGetShowQuery } = showsApi;
+export const { useGetShowsQuery, useGetShowQuery, useSearchShowQuery } = showsApi;

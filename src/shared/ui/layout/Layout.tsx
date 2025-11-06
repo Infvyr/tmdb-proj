@@ -4,12 +4,22 @@ import Header from './Header';
 
 export const Layout = () => {
   return (
-    <>
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        minHeight: '100vh',
+      }}
+    >
       <Header />
-      <main>
+      <main
+        style={{
+          flex: 1,
+        }}
+      >
         <Outlet />
       </main>
       <Footer />
-    </>
+    </div>
   );
 };
