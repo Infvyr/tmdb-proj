@@ -1,20 +1,46 @@
-import { Flex, Skeleton } from '@radix-ui/themes';
-import React from 'react';
+import { Grid } from '@radix-ui/themes';
+import React, { useMemo } from 'react';
 import { getErrorMessage } from '../../../lib/errors';
 import { useGetShowsQuery } from '../../../shared/api/showsApi';
 import type { CustomError } from '../../../shared/types/apiTypes';
 import ShowCard from '../../show-card/ui/ShowCard';
+import ShowCardSkeleton from '../../show-card/ui/ShowCardSkeleton';
 
 export const ShowsList: React.FC = () => {
   const { data: shows, isLoading, isError, error, refetch, isFetching } = useGetShowsQuery();
 
+  const sortedShows = useMemo(() => {
+    if (!shows || !Array.isArray(shows)) return [];
+    return [...shows]
+      .sort((a, b) => {
+        const aRunning = a.status?.toLowerCase() === 'Running' ? 0 : 1;
+        const bRunning = b.status?.toLowerCase() === 'Running' ? 0 : 1;
+        if (aRunning !== bRunning) return aRunning - bRunning;
+
+        const aDate = new Date(a.premiered).getTime();
+        const bDate = new Date(b.premiered).getTime();
+        return bDate - aDate;
+      })
+      .slice(0, 12);
+  }, [shows]);
+
   if (isLoading) {
     return (
-      <Flex direction="column" gapY="2">
-        {[...Array(10)].map((_, idx) => (
-          <Skeleton key={idx} loading width="100%" minHeight="30px" />
+      <Grid
+        columns={{
+          initial: '1',
+          xs: '1',
+          sm: '2',
+          md: '3',
+          lg: '4',
+        }}
+        gap="4"
+        width="100%"
+      >
+        {[...Array(12)].map((_, idx) => (
+          <ShowCardSkeleton key={idx} />
         ))}
-      </Flex>
+      </Grid>
     );
   }
 
@@ -34,16 +60,20 @@ export const ShowsList: React.FC = () => {
   }
 
   return (
-    <ul>
-      {shows &&
-        Array.isArray(shows) &&
-        shows.slice(0, 10).map((show) => {
-          return (
-            <li key={show.id}>
-              <ShowCard show={show} />
-            </li>
-          );
-        })}
-    </ul>
+    <Grid
+      columns={{
+        initial: '1',
+        xs: '1',
+        sm: '2',
+        md: '3',
+        lg: '4',
+      }}
+      gap="4"
+      width="100%"
+    >
+      {sortedShows.map((show) => (
+        <ShowCard key={show.id} show={show} />
+      ))}
+    </Grid>
   );
 };

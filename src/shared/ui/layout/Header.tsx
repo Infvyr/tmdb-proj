@@ -25,12 +25,7 @@ export default function Header() {
           <ul style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
             <li>
               <Rlink asChild style={{ color: 'var(--accent-2' }}>
-                <Link to={ROUTES.SHOWS}>Shows</Link>
-              </Rlink>
-            </li>
-            <li>
-              <Rlink asChild style={{ color: 'var(--accent-2' }}>
-                <Link to={ROUTES.SHOW_DETAILS(123)}>Show</Link>
+                <Link to={ROUTES.SHOWS}>Home</Link>
               </Rlink>
             </li>
             <li>

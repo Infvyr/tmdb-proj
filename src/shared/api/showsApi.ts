@@ -18,6 +18,10 @@ export const showsApi = createApi({
       query: (showId) => `shows/${showId}`,
       providesTags: (result, error, showId) => [{ type: 'Show', id: showId }],
     }),
+    searchShow: builder.query<Show, string>({
+      query: (input) => `search/shows?q=${input.trim()}`,
+      providesTags: (result, error, show) => [{ type: 'Show', input: show }],
+    }),
     // updateShow: builder.mutation({
     //   query: (show) => ({
     //     url: `shows/${show.id}`,

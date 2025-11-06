@@ -79,7 +79,3 @@ ul {
   padding: 0;
   list-style-type: none;
 }
-
-main {
-  height: calc(100dvh - 50px - 120px);
-}
