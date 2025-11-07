@@ -1,5 +1,5 @@
-import { Box, TextField } from '@radix-ui/themes';
-import { Loader2, Search } from 'lucide-react';
+import { Box, IconButton, TextField } from '@radix-ui/themes';
+import { Loader2, Search, XIcon } from 'lucide-react';
 import React, { memo, useCallback, useEffect, useState, useTransition } from 'react';
 import { useDebounce } from '../../../shared/hooks/useDebounce';
 import '../../../styles/animations.css';
@@ -36,20 +36,18 @@ function SearchBar<T>({
     const trimmedQuery = debouncedQuery.trim();
 
     if (trimmedQuery.length >= minChars) {
-      startTransition(() => {
-        performSearch(trimmedQuery);
-      });
+      startTransition(() => performSearch(trimmedQuery));
     } else {
-      startTransition(() => {
-        onSearch([]);
-      });
+      startTransition(() => onSearch([]));
     }
   }, [debouncedQuery, minChars, performSearch, onSearch]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => setQuery(e.target.value);
 
+  const handleClearInput = () => setQuery('');
+
   return (
-    <Box mb="6">
+    <Box>
       <TextField.Root
         placeholder={placeholder}
         value={query}
@@ -63,6 +61,13 @@ function SearchBar<T>({
         {isPending && query.trim().length > 0 && (
           <TextField.Slot side="right">
             <Loader2 size={16} className="spin-icon" />
+          </TextField.Slot>
+        )}
+        {query.trim().length > 0 && (
+          <TextField.Slot side="right">
+            <IconButton variant="ghost" onClick={handleClearInput}>
+              <XIcon size={16} />
+            </IconButton>
           </TextField.Slot>
         )}
       </TextField.Root>

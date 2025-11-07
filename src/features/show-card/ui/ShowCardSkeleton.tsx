@@ -13,7 +13,7 @@ const ShowCardSkeleton = memo(() => {
     >
       {/* Image Skeleton */}
       <Box style={{ marginBottom: '12px', overflow: 'hidden', borderRadius: '6px' }}>
-        <Skeleton loading width="100%" style={{ aspectRatio: '210 / 295' }} />
+        <Skeleton loading width="100%" style={{ aspectRatio: '3 / 4' }} />
       </Box>
 
       {/* Title Skeleton */}

@@ -1,100 +1,90 @@
-import { Box, Grid, Text } from '@radix-ui/themes';
-import React, { useMemo } from 'react';
+import { Box, Button, Grid, Text } from '@radix-ui/themes';
+import React, { memo } from 'react';
 import type { Show } from '../../../entities/Show';
 import { getErrorMessage } from '../../../lib/errors';
-import { useGetShowsQuery } from '../../../shared/api/showsApi';
 import type { CustomError } from '../../../shared/types/apiTypes';
 import ShowCard from '../../show-card/ui/ShowCard';
 import ShowCardSkeleton from '../../show-card/ui/ShowCardSkeleton';
+import { useShowsList } from '../hooks/useShowsList';
 
 interface ShowsListProps {
   searchResults?: Show[] | null;
 }
 
-const ShowsListComponent: React.FC<ShowsListProps> = ({ searchResults }) => {
-  const { data: shows, isLoading, isError, error, refetch, isFetching } = useGetShowsQuery();
+const GRID_CONFIG = {
+  columns: {
+    initial: '1' as const,
+    xs: '1' as const,
+    sm: '2' as const,
+    md: '3' as const,
+    lg: '4' as const,
+  },
+  gap: '4' as const,
+  width: '100%' as const,
+};
 
-  const displayShows = searchResults ?? shows;
-  const isSearching = searchResults !== null && searchResults !== undefined;
+const LoadingState: React.FC = () => (
+  <Grid {...GRID_CONFIG}>
+    {[...Array(12)].map((_, idx) => (
+      <ShowCardSkeleton key={idx} />
+    ))}
+  </Grid>
+);
 
-  const sortedShows = useMemo(() => {
-    if (!displayShows || !Array.isArray(displayShows)) return [];
+interface ErrorStateProps {
+  error: unknown;
+  isFetching: boolean;
+  onRetry: () => void;
+}
 
-    const sortedShows = [...displayShows].sort((a, b) => {
-      const aIsRunning = a.status === 'Running';
-      const bIsRunning = b.status === 'Running';
-
-      if (aIsRunning !== bIsRunning) {
-        return aIsRunning ? -1 : 1;
-      }
-
-      const aTime = new Date(a.premiered).getTime();
-      const bTime = new Date(b.premiered).getTime();
-      return bTime - aTime;
-    });
-
-    return isSearching ? sortedShows : sortedShows.slice(0, 12);
-  }, [displayShows, isSearching]);
-
-  if (isLoading && !isSearching) {
-    return (
-      <Grid
-        columns={{
-          initial: '1',
-          xs: '1',
-          sm: '2',
-          md: '3',
-          lg: '4',
-        }}
-        gap="4"
-        width="100%"
-      >
-        {[...Array(12)].map((_, idx) => (
-          <ShowCardSkeleton key={idx} />
-        ))}
-      </Grid>
-    );
-  }
-
-  if (isError && !isSearching) {
-    const errorMessage = getErrorMessage(error as CustomError);
-
-    return (
-      <Box>
-        <Text>An error occurred while retrieving data.</Text>
-        <Text color="gray">Details: {errorMessage}</Text>
-        <button onClick={refetch} disabled={isFetching}>
-          {isFetching ? 'Reloading...' : 'Retry'}
-        </button>
-      </Box>
-    );
-  }
-
-  if (isSearching && sortedShows.length === 0) {
-    return (
-      <Box>
-        <Text color="gray">No shows found. Try a different search term.</Text>
-      </Box>
-    );
-  }
+const ErrorState: React.FC<ErrorStateProps> = ({ error, isFetching, onRetry }) => {
+  const errorMessage = getErrorMessage(error as CustomError);
 
   return (
-    <Grid
-      columns={{
-        initial: '1',
-        xs: '1',
-        sm: '2',
-        md: '3',
-        lg: '4',
-      }}
-      gap="4"
-      width="100%"
-    >
-      {sortedShows.map((show) => (
-        <ShowCard key={show.id} show={show} />
-      ))}
-    </Grid>
+    <Box>
+      <Text>An error occurred while retrieving data.</Text>
+      <Text color="gray">Details: {errorMessage}</Text>
+      <Button onClick={onRetry} disabled={isFetching}>
+        {isFetching ? 'Reloading...' : 'Retry'}
+      </Button>
+    </Box>
   );
 };
 
-export const ShowsList = React.memo(ShowsListComponent);
+const NoResultsState: React.FC = () => (
+  <Text color="gray">No shows found. Try a different search term.</Text>
+);
+
+interface ShowsGridProps {
+  shows: Show[];
+}
+
+const ShowsGrid: React.FC<ShowsGridProps> = ({ shows }) => (
+  <Grid {...GRID_CONFIG}>
+    {shows.map((show) => (
+      <ShowCard key={show.id} show={show} />
+    ))}
+  </Grid>
+);
+
+const ShowsListComponent: React.FC<ShowsListProps> = ({ searchResults }) => {
+  const { sortedShows, isLoading, isError, error, refetch, isFetching, isSearching } = useShowsList(
+    { searchResults }
+  );
+
+  if (isLoading && !isSearching) {
+    return <LoadingState />;
+  }
+
+  if (isError && !isSearching) {
+    return <ErrorState error={error} isFetching={isFetching} onRetry={refetch} />;
+  }
+
+  if (isSearching && sortedShows.length === 0) {
+    return <NoResultsState />;
+  }
+
+  return <ShowsGrid shows={sortedShows} />;
+};
+
+export const ShowsList = memo(ShowsListComponent);

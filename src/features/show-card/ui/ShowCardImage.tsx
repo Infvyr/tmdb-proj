@@ -1,4 +1,4 @@
-import { Box } from '@radix-ui/themes';
+import { AspectRatio } from '@radix-ui/themes';
 import { memo } from 'react';
 import type { Show } from '../../../entities/Show';
 
@@ -10,7 +10,8 @@ const ShowCardImage = memo(({ show }: ShowCardImageProps) => {
   const imageUrl = show.image?.medium || 'https://placehold.co/210x295?text=No+Image';
 
   return (
-    <Box
+    <AspectRatio
+      ratio={3 / 4}
       style={{
         marginBottom: '12px',
         overflow: 'hidden',
@@ -21,10 +22,9 @@ const ShowCardImage = memo(({ show }: ShowCardImageProps) => {
         src={imageUrl}
         alt={show.name}
         style={{
+          // objectFit: 'cover',
           width: '100%',
-          height: 'auto',
-          aspectRatio: '210 / 295',
-          objectFit: 'cover',
+          height: '100%',
           transition: 'transform 0.3s ease',
         }}
         onMouseEnter={(e) => {
@@ -34,7 +34,7 @@ const ShowCardImage = memo(({ show }: ShowCardImageProps) => {
           e.currentTarget.style.transform = 'scale(1)';
         }}
       />
-    </Box>
+    </AspectRatio>
   );
 });
 
