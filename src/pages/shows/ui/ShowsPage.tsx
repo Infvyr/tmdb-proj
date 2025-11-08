@@ -15,7 +15,7 @@ function ShowsPageContent() {
   return (
     <Section size="2">
       <Container size="4">
-        <Grid columns="2" mb="6" gap="4">
+        <Grid columns={{ initial: '1', md: '2' }} mb="6" gap="4">
           <SearchBar<Show>
             onSearch={handleSearch}
             onInputChange={handleInputChange}

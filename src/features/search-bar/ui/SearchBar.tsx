@@ -1,6 +1,6 @@
 import { Box, IconButton, TextField } from '@radix-ui/themes';
 import { Loader2, Search, XIcon } from 'lucide-react';
-import React, { memo, useCallback, useEffect, useState, useTransition } from 'react';
+import React, { memo, useEffect, useRef, useState, useTransition } from 'react';
 import { useDebounce } from '../../../shared/hooks/useDebounce';
 import '../../../styles/animations.css';
 
@@ -21,26 +21,27 @@ function SearchBar<T>({
 }: SearchBarProps<T>) {
   const [query, setQuery] = useState('');
   const [isPending, startTransition] = useTransition();
+  const onInputChangeRef = useRef(onInputChange);
+  const onSearchRef = useRef(onSearch);
+
+  // Update refs when callbacks change
+  useEffect(() => {
+    onInputChangeRef.current = onInputChange;
+    onSearchRef.current = onSearch;
+  }, [onInputChange, onSearch]);
 
   const debouncedQuery = useDebounce(query, debounceMs);
-
-  const performSearch = useCallback<(query: string) => Promise<void>>(
-    async (query: string) => {
-      const results = await Promise.resolve(onInputChange(query));
-      onSearch(results || []);
-    },
-    [onInputChange, onSearch]
-  );
 
   useEffect(() => {
     const trimmedQuery = debouncedQuery.trim();
 
     if (trimmedQuery.length >= minChars) {
-      startTransition(() => performSearch(trimmedQuery));
-    } else {
-      startTransition(() => onSearch([]));
+      startTransition(async () => {
+        const results = await Promise.resolve(onInputChangeRef.current(trimmedQuery));
+        onSearchRef.current(results || []);
+      });
     }
-  }, [debouncedQuery, minChars, performSearch, onSearch]);
+  }, [debouncedQuery, minChars]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => setQuery(e.target.value);
 

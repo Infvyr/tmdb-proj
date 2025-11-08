@@ -32,7 +32,12 @@ export const useShowSearch = () => {
     return [];
   }, []);
 
-  const handleSearch = useCallback(() => {}, []);
+  const handleSearch = useCallback((results: Show[]) => {
+    if (results.length === 0) {
+      setSearchResults(null);
+      setHasNoResults(false);
+    }
+  }, []);
 
   return {
     handleInputChange,
