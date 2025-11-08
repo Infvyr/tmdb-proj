@@ -39,63 +39,75 @@ const PaginationControls: React.FC<PaginationControlsProps> = ({
   };
 
   return (
-    <Flex gap="2" justify="center" align="center" wrap="wrap" my="6" px="4">
-      <Button
-        onClick={handlePrevious}
-        disabled={currentPage === 1 || isDisabled}
-        variant="soft"
-        size="2"
+    <Flex
+      direction={{ initial: 'column', md: 'row' }}
+      gap="3"
+      align={{ initial: 'center', md: 'center' }}
+      justify="center"
+      my="6"
+      px="4"
+    >
+      <Box
+        mb={{ initial: '2', md: '0' }}
+        style={{ display: 'flex', alignItems: 'center', order: -1 }}
       >
-        <ChevronLeft size={16} />
-      </Button>
-
-      {pageNumbers.map((page, index) => {
-        if (page === '...') {
-          return (
-            <Box key={`ellipsis-${index}`} px="2">
-              <Text size="2" weight="bold" color="gray">
-                …
-              </Text>
-            </Box>
-          );
-        }
-
-        const isCurrentPage = page === currentPage;
-
-        return (
-          <Button
-            key={page}
-            onClick={() => {
-              if (!isDisabled) {
-                onPageChange(page as number);
-              }
-            }}
-            variant={isCurrentPage ? 'solid' : 'soft'}
-            size="2"
-            disabled={isDisabled}
-            style={{
-              minWidth: '40px',
-            }}
-          >
-            {page}
-          </Button>
-        );
-      })}
-
-      <Button
-        onClick={handleNext}
-        disabled={currentPage === totalPages || isDisabled}
-        variant="soft"
-        size="2"
-      >
-        <ChevronRight size={16} />
-      </Button>
-
-      <Box ml="4">
-        <Text size="1" color="gray">
+        <Text size="1" color="gray" weight="medium">
           Page {currentPage} of {totalPages}
         </Text>
       </Box>
+
+      <Flex gap="2" justify="center" align="center" wrap="wrap">
+        <Button
+          onClick={handlePrevious}
+          disabled={currentPage === 1 || isDisabled}
+          variant="soft"
+          size="2"
+        >
+          <ChevronLeft size={16} />
+        </Button>
+
+        {pageNumbers.map((page, index) => {
+          if (page === '...') {
+            return (
+              <Box key={`ellipsis-${index}`} px="2">
+                <Text size="2" weight="bold" color="gray">
+                  …
+                </Text>
+              </Box>
+            );
+          }
+
+          const isCurrentPage = page === currentPage;
+
+          return (
+            <Button
+              key={page}
+              onClick={() => {
+                if (!isDisabled) {
+                  onPageChange(page as number);
+                }
+              }}
+              variant={isCurrentPage ? 'solid' : 'soft'}
+              size="2"
+              disabled={isDisabled}
+              style={{
+                minWidth: '40px',
+              }}
+            >
+              {page}
+            </Button>
+          );
+        })}
+
+        <Button
+          onClick={handleNext}
+          disabled={currentPage === totalPages || isDisabled}
+          variant="soft"
+          size="2"
+        >
+          <ChevronRight size={16} />
+        </Button>
+      </Flex>
     </Flex>
   );
 };
