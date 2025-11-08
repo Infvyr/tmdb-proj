@@ -8,6 +8,9 @@ import { SortByFilterProvider } from '../../../shared/providers/SortByFilterProv
 
 function ShowsPageContent() {
   const { handleInputChange, handleSearch, resultsProp } = useShowSearch();
+  const hasSearchResults = resultsProp !== null && resultsProp.length > 0;
+  const isSearching = resultsProp !== null;
+  const showSortPanel = hasSearchResults || !isSearching;
 
   return (
     <Section size="2">
@@ -18,7 +21,7 @@ function ShowsPageContent() {
             onInputChange={handleInputChange}
             placeholder="Search shows by name..."
           />
-          {resultsProp && resultsProp.length > 0 && <SortPanel />}
+          {showSortPanel && <SortPanel />}
         </Grid>
         <ShowsList searchResults={resultsProp} />
       </Container>
