@@ -1,8 +1,10 @@
 import { Box, Button, Grid, Text } from '@radix-ui/themes';
 import React, { memo } from 'react';
+
 import type { Show } from '../../../entities/Show';
 import { getErrorMessage } from '../../../lib/errors';
 import type { CustomError } from '../../../shared/types/apiTypes';
+import PaginationControls from '../../pagination/ui/PaginationControls';
 import ShowCard from '../../show-card/ui/ShowCard';
 import ShowCardSkeleton from '../../show-card/ui/ShowCardSkeleton';
 import { useShowsList } from '../hooks/useShowsList';
@@ -68,9 +70,18 @@ const ShowsGrid: React.FC<ShowsGridProps> = ({ shows }) => (
 );
 
 const ShowsListComponent: React.FC<ShowsListProps> = ({ searchResults }) => {
-  const { sortedShows, isLoading, isError, error, refetch, isFetching, isSearching } = useShowsList(
-    { searchResults }
-  );
+  const {
+    sortedShows,
+    isLoading,
+    isError,
+    error,
+    refetch,
+    isFetching,
+    isSearching,
+    totalPages,
+    currentPage,
+    handlePageChange,
+  } = useShowsList({ searchResults });
 
   if (isLoading && !isSearching) {
     return <LoadingState />;
@@ -84,7 +95,17 @@ const ShowsListComponent: React.FC<ShowsListProps> = ({ searchResults }) => {
     return <NoResultsState />;
   }
 
-  return <ShowsGrid shows={sortedShows} />;
+  return (
+    <>
+      <ShowsGrid shows={sortedShows} />
+      <PaginationControls
+        currentPage={currentPage}
+        totalPages={totalPages}
+        onPageChange={handlePageChange}
+        isDisabled={isFetching}
+      />
+    </>
+  );
 };
 
 export const ShowsList = memo(ShowsListComponent);

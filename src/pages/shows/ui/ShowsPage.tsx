@@ -18,7 +18,7 @@ function ShowsPageContent() {
             onInputChange={handleInputChange}
             placeholder="Search shows by name..."
           />
-          <SortPanel />
+          {resultsProp && resultsProp.length > 0 && <SortPanel />}
         </Grid>
         <ShowsList searchResults={resultsProp} />
       </Container>
