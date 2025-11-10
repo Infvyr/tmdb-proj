@@ -1,4 +1,4 @@
-import { Box, Card, Flex, Heading, Skeleton } from '@radix-ui/themes';
+import { AspectRatio, Box, Card, Flex, Heading, Skeleton } from '@radix-ui/themes';
 import { memo } from 'react';
 
 const ShowCardSkeleton = memo(() => {
@@ -12,9 +12,16 @@ const ShowCardSkeleton = memo(() => {
       }}
     >
       {/* Image Skeleton */}
-      <Box style={{ marginBottom: '12px', overflow: 'hidden', borderRadius: '6px' }}>
-        <Skeleton loading width="100%" style={{ aspectRatio: '3 / 4' }} />
-      </Box>
+      <AspectRatio
+        ratio={3 / 4}
+        style={{
+          marginBottom: '12px',
+          overflow: 'hidden',
+          borderRadius: '6px',
+        }}
+      >
+        <Skeleton loading width="100%" height="100%" />
+      </AspectRatio>
 
       {/* Title Skeleton */}
       <Heading
