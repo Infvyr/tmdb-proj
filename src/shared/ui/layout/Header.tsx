@@ -14,7 +14,8 @@ export default function Header() {
         columnGap: '2rem',
         padding: '0 16px',
         minHeight: '50px',
-        backgroundColor: 'var(--accent-8)',
+        backgroundColor: 'var(--color-header)',
+        boxShadow: '0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)',
       }}
     >
       <Flex>
@@ -24,8 +25,8 @@ export default function Header() {
         <nav>
           <ul style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
             <li>
-              <Rlink asChild style={{ color: 'var(--accent-2' }}>
-                <Link to={ROUTES.SHOWS}>Home</Link>
+              <Rlink asChild color="blue">
+                <Link to={ROUTES.SHOWS}>Shows</Link>
               </Rlink>
             </li>
             <li>

@@ -5,7 +5,7 @@ export default function TermsConditionsPage() {
   return (
     <section>
       <h1>Terms and conditions Page</h1>
-      <Link to={ROUTES.SHOWS}>Go home</Link>
+      <Link to={ROUTES.SHOWS}>Go to main page</Link>
     </section>
   );
 }

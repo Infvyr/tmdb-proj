@@ -104,6 +104,7 @@ export const ShowDetailsGrid: React.FC<ShowDetailsGridProps> = ({ show }) => {
         {show.officialSite && (
           <Card>
             <DetailItem
+              isExternalLink
               label="Official Site"
               value={
                 <a

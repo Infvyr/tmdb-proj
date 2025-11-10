@@ -13,17 +13,17 @@ export default function Footer() {
         columnGap: '2rem',
         padding: '0 16px',
         minHeight: '120px',
-        backgroundColor: '#353535',
+        backgroundColor: 'var(--color-footer)',
       }}
     >
       <ul style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
         <li>
-          <Rlink asChild style={{ color: 'var(--accent-1' }}>
+          <Rlink asChild color="blue">
             <Link to={ROUTES.TERMS_AND_CONDITIONS}>Terms & conditions</Link>
           </Rlink>
         </li>
         <li>
-          <Rlink asChild style={{ color: 'var(--accent-1' }}>
+          <Rlink asChild color="blue">
             <Link to={ROUTES.PRIVACY_POLICY}>Privacy policy</Link>
           </Rlink>
         </li>

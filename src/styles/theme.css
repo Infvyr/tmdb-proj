@@ -170,6 +170,8 @@
   --yellow-track: #f2ea00;
 
   --color-background: #fcfcfc;
+  --color-footer: #f8f8f8;
+  --color-header: #f8f8f8;
 }
 
 /* Light theme - OKLch colors cu P3 gamut support */
@@ -480,6 +482,8 @@
   --yellow-track: #fff700;
 
   --color-background: #1a1a1a;
+  --color-footer: #202020;
+  --color-header: #202020;
 }
 
 /* Dark theme - OKLch colors cu P3 gamut support */
