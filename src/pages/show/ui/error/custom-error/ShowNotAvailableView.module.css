@@ -1,0 +1,66 @@
+.container {
+  padding-top: 2rem;
+  padding-bottom: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+}
+
+.notFoundContainer {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.content {
+  padding: 2rem;
+  text-align: center;
+  max-width: 500px;
+}
+
+.iconContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  margin: 0 auto;
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(220, 38, 38, 0.1));
+  border-radius: 50%;
+}
+
+.icon {
+  color: var(--red-11);
+}
+
+.description {
+  line-height: 1.6;
+}
+
+.content a {
+  text-decoration: none;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding-top: 1rem;
+    padding-bottom: 2rem;
+    min-height: auto;
+  }
+
+  .content {
+    padding: 1.5rem;
+  }
+
+  .iconContainer {
+    width: 60px;
+    height: 60px;
+  }
+
+  .icon {
+    width: 32px;
+    height: 32px;
+  }
+}

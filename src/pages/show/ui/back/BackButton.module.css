@@ -1,0 +1,5 @@
+.backLink {
+  display: inline-block;
+  margin-bottom: var(--space-3);
+  text-decoration: none;
+}

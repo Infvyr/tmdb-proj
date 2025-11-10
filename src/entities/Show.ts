@@ -1,16 +1,49 @@
 export interface Show {
   id: number;
+  url?: string;
   name: string;
+  type?: string;
+  language?: string;
   genres: string[];
   status: string;
-  premiered: string;
-  ended: string;
-  externals: {
-    tvrage: number;
-    thetvdb: number;
+  runtime?: number;
+  averageRuntime?: number;
+  premiered?: string;
+  ended?: string | null;
+  officialSite?: string | null;
+  schedule?: {
+    time: string;
+    days: string[];
   };
-  image: {
+  rating: {
+    average: number | null;
+  };
+  weight?: number;
+  network?: {
+    id: number;
+    name: string;
+    country?: {
+      name: string;
+      code: string;
+      timezone: string;
+    };
+    officialSite?: string;
+  } | null;
+  webChannel?: any | null;
+  dvdCountry?: any | null;
+  externals?: {
+    tvrage?: number;
+    thetvdb?: number;
+    imdb?: string;
+  };
+  image?: {
     medium: string;
     original: string;
+  } | null;
+  summary?: string | null;
+  updated?: number;
+  _links?: {
+    self?: { href: string };
+    previousepisode?: { href: string; name: string };
   };
 }

@@ -14,14 +14,15 @@ export const showsApi = createApi({
       query: () => 'shows',
       providesTags: ['Show'],
     }),
-    getShow: builder.query<Show, string>({
+    getShow: builder.query<Show, number>({
       query: (showId) => `shows/${showId}`,
-      providesTags: (result, error, showId) => [{ type: 'Show', id: showId }],
+      providesTags: (_result, _error, showId) => [{ type: 'Show', id: showId }],
     }),
     searchShow: builder.query<Show[], string>({
       query: (input) => `search/shows?q=${input.trim()}`,
       transformResponse: (response: { show: Show }[]) => response.map((item) => item.show),
-      providesTags: (result) => (result ? result.map((show) => ({ type: 'Show', id: show.id })) : ['Show']),
+      providesTags: (result) =>
+        result ? result.map((show) => ({ type: 'Show', id: show.id })) : ['Show'],
     }),
     // updateShow: builder.mutation({
     //   query: (show) => ({

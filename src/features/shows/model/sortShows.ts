@@ -37,8 +37,8 @@ export const sortShows = (shows: Show[], sortFilter: SortByFilter): Show[] => {
     }
 
     // Default secondary sort by premiere date (newer first)
-    const aTime = new Date(a.premiered).getTime();
-    const bTime = new Date(b.premiered).getTime();
+    const aTime = a.premiered ? new Date(a.premiered).getTime() : 0;
+    const bTime = b.premiered ? new Date(b.premiered).getTime() : 0;
     return bTime - aTime;
   });
 };

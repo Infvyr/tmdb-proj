@@ -1,6 +1,10 @@
-import { Heading, Skeleton } from '@radix-ui/themes';
-import { Link, useParams } from 'react-router-dom';
-import { ROUTES } from '../../../app/routes';
+import { Container, Grid } from '@radix-ui/themes';
+import { useParams } from 'react-router-dom';
+import { BackButton, ShowApiError, ShowLoadingView, ShowNotAvailableView } from '..';
+import { ShowDetailsGrid } from '../../../features/show/ui/details/ShowDetailsGrid';
+import { ShowHeroSection } from '../../../features/show/ui/hero/ShowHeroSection';
+import { ShowScheduleCard } from '../../../features/show/ui/schedule/ShowScheduleCard';
+import { ShowSummary } from '../../../features/show/ui/summary/ShowSummary';
 import { getErrorMessage } from '../../../lib/errors';
 import { useGetShowQuery } from '../../../shared/api/showsApi';
 import type { CustomError } from '../../../shared/types/apiTypes';
@@ -8,39 +12,51 @@ import type { CustomError } from '../../../shared/types/apiTypes';
 export default function ShowPage() {
   const { id } = useParams<{ id: string }>();
 
-  if (!id) {
-    return <div>This show is not available!</div>;
+  if (!id || isNaN(Number(id))) {
+    return <ShowNotAvailableView />;
   }
 
-  const { data: show, isError, error, isLoading, isFetching, refetch } = useGetShowQuery(id);
+  const {
+    data: show,
+    isError,
+    error,
+    isLoading,
+    isFetching,
+    refetch,
+  } = useGetShowQuery(parseInt(id, 10));
 
   if (isLoading) {
-    return <Skeleton loading>Loading show...</Skeleton>;
+    return <ShowLoadingView />;
   }
 
   if (isError) {
     const errorMessage = getErrorMessage(error as CustomError);
 
     return (
-      <div className="">
-        <p className="">An error occurred while retrieving data.</p>
-        <p className="">Details: {errorMessage}</p>
-        <button onClick={refetch} className="f" disabled={isFetching}>
-          {isFetching ? 'Reloading...' : 'Retry'}
-          {/* <RefreshCcw className={`w-4 h-4 ml-2 ${isFetching ? 'animate-spin' : ''}`} /> */}
-        </button>
-      </div>
+      <ShowApiError
+        isFetching={isFetching}
+        onRefetch={() => refetch()}
+        errorMessage={errorMessage}
+      />
     );
   }
 
   if (!show) {
-    return <div>No show found!</div>;
+    return <ShowNotAvailableView />;
   }
 
   return (
-    <section>
-      <Heading>{show.name}</Heading>
-      <Link to={ROUTES.SHOWS}>Navigate to shows page</Link>
-    </section>
+    <Container size="3" py="4">
+      <BackButton />
+
+      <ShowHeroSection show={show} />
+
+      <Grid columns={{ initial: '1', sm: '2fr 1fr' }} gap="4">
+        <ShowSummary show={show} />
+        <ShowScheduleCard show={show} />
+      </Grid>
+
+      <ShowDetailsGrid show={show} />
+    </Container>
   );
 }

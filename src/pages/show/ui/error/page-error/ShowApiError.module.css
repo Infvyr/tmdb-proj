@@ -1,0 +1,66 @@
+.container {
+  padding-top: 2rem;
+  padding-bottom: 3rem;
+}
+
+.errorContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 2rem;
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.05), rgba(220, 38, 38, 0.05));
+  border: 2px solid var(--red-6);
+  border-radius: 12px;
+  margin: 2rem 0;
+}
+
+.errorHeader {
+  color: var(--red-11);
+}
+
+.errorTitle {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.errorDescription {
+  margin: 0;
+  color: var(--gray-11);
+  font-size: 1rem;
+}
+
+.errorDetails {
+  margin: 0;
+  color: var(--gray-10);
+  font-size: 0.9rem;
+  word-break: break-word;
+}
+
+.errorActions {
+  margin-top: 0.5rem;
+}
+
+.errorActions a {
+  text-decoration: none;
+}
+
+@media screen and (max-width: 768px) {
+  .container {
+    padding-top: 1rem;
+    padding-bottom: 2rem;
+  }
+
+  .backLink {
+    margin-bottom: 1.5rem;
+  }
+
+  .errorContainer {
+    padding: 1.5rem;
+    gap: 1rem;
+  }
+
+  .errorTitle {
+    font-size: 1.25rem;
+  }
+}

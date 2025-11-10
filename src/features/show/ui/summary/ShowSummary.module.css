@@ -1,0 +1,69 @@
+.summarySection {
+  margin-bottom: 1.5rem;
+}
+
+.summaryCard {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.05), rgba(79, 70, 229, 0.05));
+  border: 1px solid var(--indigo-6);
+  padding: 1.5rem 0 1.5rem 1.5rem;
+}
+
+.summaryContent {
+  padding-right: 1.5rem;
+  line-height: 1.8;
+  color: var(--gray-12);
+  font-size: var(--font-size-2);
+}
+
+.summaryContent p:not(:last-child) {
+  margin-bottom: 0.5rem;
+}
+
+.summaryContent a {
+  color: var(--blue-11);
+  text-decoration: none;
+  border-bottom: 1px solid var(--blue-11);
+  transition: all 0.2s ease;
+}
+
+.summaryContent a:hover {
+  color: var(--blue-10);
+  border-bottom-color: var(--blue-10);
+}
+
+.summaryContent a:focus {
+  outline: 2px solid var(--blue-8);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.summaryContent em {
+  font-style: italic;
+  color: var(--gray-11);
+}
+
+.summaryContent strong,
+.summaryContent b {
+  font-weight: 600;
+  color: var(--gray-12);
+}
+
+.summaryContent ul,
+.summaryContent ol {
+  margin: 1rem 0;
+  padding-left: 1.5rem;
+}
+
+.summaryContent li {
+  margin: 0.5rem 0;
+}
+
+@media (max-width: 768px) {
+  .summaryCard {
+    padding: 1rem 0 1rem 1rem;
+  }
+
+  .summaryContent {
+    padding-right: 1rem;
+  }
+}
