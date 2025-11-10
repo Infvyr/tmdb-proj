@@ -10,6 +10,9 @@ const ShowPage = lazy(() => import('../pages/show').then((m) => ({ default: m.Sh
 const TermsConditionsPage = lazy(() =>
   import('../pages/terms').then((m) => ({ default: m.TermsConditionsPage }))
 );
+const PrivacyPage = lazy(() =>
+  import('../pages/privacy').then((m) => ({ default: m.PrivacyPage }))
+);
 
 export const router = createBrowserRouter([
   // Pages with Header and Footer
@@ -44,6 +47,14 @@ export const router = createBrowserRouter([
         element: (
           <Suspense fallback={<PageLoading />}>
             <TermsConditionsPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: ROUTES.PRIVACY_POLICY,
+        element: (
+          <Suspense fallback={<PageLoading />}>
+            <PrivacyPage />
           </Suspense>
         ),
       },
