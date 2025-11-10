@@ -43,7 +43,7 @@ const ThemeButton = () => {
   const { theme, toggle } = useTheme();
 
   return (
-    <Button aria-label="Toggle theme" onClick={toggle}>
+    <Button aria-label="Toggle theme" onClick={toggle} variant="outline">
       {theme === 'light' ? '🌙 Dark' : '☀️ Light'}
     </Button>
   );
