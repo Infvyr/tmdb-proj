@@ -1,6 +1,23 @@
 import react from '@vitejs/plugin-react';
-import { defineConfig } from 'vite';
+import { defineConfig as viteDefineConfig } from 'vite';
+import { defineConfig as vitestDefineConfig } from 'vitest/config';
 
-export default defineConfig({
+// Vite config
+const viteConfig = viteDefineConfig({
   plugins: [react()],
 });
+
+// Vitest config
+const vitestConfig = vitestDefineConfig({
+  test: {
+    globals: true,
+    environment: 'jsdom',
+    setupFiles: './src/setupTests.ts',
+    css: true,
+  },
+});
+
+export default {
+  ...viteConfig,
+  ...vitestConfig,
+};
